@@ -43,16 +43,16 @@ ci/run-jenkins.sh ──► Jenkins: npm ci → reset CI DB → 38 tests → rep
 
 | Agent / server | Where | Can change code? |
 |---|---|---|
-| `ci-triage-agent` | `.claude/agents/` | No, tools are Read / Grep / Glob and read-only `qa-knowledge` search (related bugs) |
-| `playwright-test-planner` | `.claude/agents/` (official, `npx playwright init-agents`, plus a `qa-knowledge` coverage check) | Writes test plans to `specs/` |
-| `playwright-test-generator` | same (plus a `qa-knowledge` duplicate check) | Writes new specs from a plan |
+| `ci-triage-agent` | `.claude/agents/` | No, tools are Read / Grep / Glob and read-only `qa-rag` search (related bugs) |
+| `playwright-test-planner` | `.claude/agents/` (official, `npx playwright init-agents`, plus a `qa-rag` coverage check) | Writes test plans to `specs/` |
+| `playwright-test-generator` | same (plus a `qa-rag` duplicate check) | Writes new specs from a plan |
 | `playwright-test-healer` | same | Edits failing tests, only on a branch via the loop |
 | `fix-verifier-agent` | `.claude/agents/` | No, Read / Grep / Glob only. Approves or rejects each healer fix |
 | Learning engine | `ci/test-history.mjs` | No. Records every Jenkins run in `ci/history/` (gitignored) and writes `results/test-history.md` for triage |
 | `jenkins-qa-loop` skill | `.claude/skills/` | Orchestrates the above; the human merges every fix PR |
 | `employee-db` MCP server | `mcp-server/mcpServer.js` | Full CRUD on the practice DB (manual use only) |
 | `playwright-test` MCP server | `npx playwright run-test-mcp-server` | Browser + test runner tools for the official agents |
-| `qa-knowledge` MCP server | `../qa-knowledge-intelligence` (separate repo) | No. Read-only search over this suite with file:line evidence |
+| `qa-rag` MCP server | `../qa-rag-mcp` (separate repo) | No. Read-only search over this suite with file:line evidence |
 
 ## Folder layout
 
@@ -150,19 +150,19 @@ Open **`MCP_Project/`** (the parent folder) in VS Code / Claude Code, so it
 picks up the root `.mcp.json` and the agents. If Node was just installed,
 reload the window first (Cmd/Ctrl+Shift+P → *Developer: Reload Window*).
 
-Optional: the `qa-knowledge` server lets the planner, generator and triage agents search this suite by meaning
+Optional: the `qa-rag` server lets the planner, generator and triage agents search this suite by meaning
 (existing tests, coverage gaps, duplicates, known bugs). It lives in a separate repo, cloned next to this one:
 
 ```bash
 cd ..   # the folder that contains MCP_Project/
-git clone https://github.com/Mounicakalinga6/qa-knowledge-intelligence.git
-cd qa-knowledge-intelligence
+git clone https://github.com/Mounicakalinga6/qa-rag-mcp.git
+cd qa-rag-mcp
 npm install
 npm run setup:model   # one time, needs network
 npm run ingest        # indexes ../MCP_Project; re-run after tests change
 ```
 
-Without it, Claude Code reports the `qa-knowledge` server as failed and the agents skip those steps.
+Without it, Claude Code reports the `qa-rag` server as failed and the agents skip those steps.
 
 ## npm scripts
 
@@ -198,6 +198,6 @@ The saved session is reused for 30 minutes, then global setup logs in again.
 |---|---|---|
 | `employee-db` (`mcp-server/mcpServer.js`) | get all / by id, create, update salary, delete, run a spec (or `all`) | **yes** |
 | `playwright-test` (official, `npx playwright run-test-mcp-server`) | browser + test runner tools for the planner / generator / healer agents | via the healer, on a branch only |
-| `qa-knowledge` (`../qa-knowledge-intelligence/mcp-server/qaKnowledgeServer.js`) | `search_knowledge`, `analyze_requirement`, `find_coverage_gaps`, `find_duplicate_tests`, `find_related_bugs` | no |
+| `qa-rag` (`../qa-rag-mcp/mcp-server/qaRagServer.js`) | `search_knowledge`, `analyze_requirement`, `find_coverage_gaps`, `find_duplicate_tests`, `find_related_bugs` | no |
 
 `employee-db`'s test runner accepts only a fixed list of spec names (or `all`), never a free-text command.
