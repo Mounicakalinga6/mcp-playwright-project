@@ -11,7 +11,7 @@ Model Context Protocol (MCP) to triage and heal failures **without hiding real b
 | **API tests** | Contract checks with Zod schemas, paging, sorting, filtering, error codes, auth (401), no password leakage |
 | **DB tests** | PostgreSQL via `pg`, parameterised queries through a repository layer, UI → DB end-to-end check |
 | **CI** | `Jenkinsfile`: runs after every push, resets a dedicated CI database, publishes the HTML report, emails the result |
-| **MCP servers** | `employee-db` (CRUD tools + allow-listed test runner), official `playwright-test` |
+| **MCP servers** | `employee-db` (CRUD tools + allow-listed test runner), official `playwright-test`, and `qa-knowledge` (read-only search over this suite, from [qa-knowledge-intelligence](https://github.com/Mounicakalinga6/qa-knowledge-intelligence)) |
 | **AI agents** | CI triage agent, Playwright planner / generator / healer, fix-verifier agent, a learning engine (run history for triage), and a `jenkins-qa-loop` skill with guardrails and a human merge step |
 
 ## The AI QA loop

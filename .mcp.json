@@ -16,6 +16,14 @@
         "cd mcp-project && exec node node_modules/playwright/cli.js run-test-mcp-server --config playwright.config.js"
       ],
       "env": {}
+    },
+    "qa-knowledge": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "../qa-knowledge-intelligence/mcp-server/qaKnowledgeServer.js"
+      ],
+      "env": {}
     }
   }
 }
