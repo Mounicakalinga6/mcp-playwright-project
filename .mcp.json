@@ -17,11 +17,11 @@
       ],
       "env": {}
     },
-    "qa-knowledge": {
+    "qa-rag": {
       "type": "stdio",
       "command": "node",
       "args": [
-        "../qa-knowledge-intelligence/mcp-server/qaKnowledgeServer.js"
+        "../qa-rag-mcp/mcp-server/qaRagServer.js"
       ],
       "env": {}
     }
